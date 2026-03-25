@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لا أريد أن أكون عبئاً</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#fafaf8;--bg2:#f0eee8;--paper:#ffffff;
+  --teal:#0b7b6e;--teal-l:rgba(11,123,110,.1);--teal-m:rgba(11,123,110,.25);
+  --pink:#7b1040;--pink-l:rgba(123,16,64,.1);--pink-m:rgba(123,16,64,.25);
+  --blue:#1a2566;--blue-l:rgba(26,37,102,.1);--blue-m:rgba(26,37,102,.22);
+  --border:#d8d4e8;--ink:#7b1040;--ink2:#1a2566;--ink3:#8a88a8;
+  --r:16px;--rL:26px;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 40% at 0% 0%,rgba(11,123,110,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 38% at 100% 95%,rgba(123,16,64,.09) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 32% at 90% 5%,rgba(26,37,102,.08) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 38% at 8% 90%,rgba(26,37,102,.06) 0%,transparent 50%);}
+.screen{display:none;flex-direction:column;min-height:100vh;padding:0 0 72px;position:relative;z-index:1}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .55s ease forwards}
+.fade2{animation:fadeUp .55s .15s ease forwards;opacity:0}
+.fade3{animation:fadeUp .55s .3s ease forwards;opacity:0}
+.fade4{animation:fadeUp .55s .45s ease forwards;opacity:0}
+.nav{padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between}
+.back-btn{background:none;border:none;color:var(--ink3);font-family:'Cairo',sans-serif;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:5px;padding:6px 0}
+.step-badge{font-size:.82rem;font-weight:700;color:var(--ink3);letter-spacing:.04em}
+.hero{padding:32px 22px 28px;position:relative}
+.hero-label{font-size:.82rem;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:'Cairo',sans-serif;font-size:2.8rem;font-weight:900;line-height:1.2;color:var(--pink);margin-bottom:14px}
+.hero h2{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:800;line-height:1.25;color:var(--pink);margin-bottom:14px}
+.hero p{font-size:1.12rem;line-height:1.9;color:var(--blue)}
+.orn{display:flex;align-items:center;gap:12px;padding:8px 22px;margin:4px 0}
+.orn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.orn-dot{width:6px;height:6px;border-radius:50%;background:var(--border)}
+.pullquote{margin:0 22px;padding:20px 22px;border-right:5px solid var(--pink);background:var(--paper);border-radius:0 var(--rL) var(--rL) 0;box-shadow:0 2px 16px rgba(26,37,102,.07)}
+.pullquote p{font-family:'Cairo',sans-serif;font-size:1.18rem;line-height:1.9;color:var(--blue)}
+.content{padding:20px 22px}
+.label-sm{font-size:.82rem;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.insight{background:var(--paper);border-radius:var(--rL);border:1px solid var(--border);padding:22px;box-shadow:0 2px 14px rgba(26,37,102,.07);margin-bottom:16px}
+.insight-icon{font-size:2.2rem;margin-bottom:12px;line-height:1}
+.insight h3{font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:700;color:var(--pink);margin-bottom:8px}
+.insight p{font-size:1.02rem;line-height:1.85;color:var(--blue)}
+.need-grid{display:flex;flex-direction:column;gap:10px;padding:0 22px}
+.need-item{background:var(--paper);border:1.5px solid var(--border);border-radius:var(--rL);padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s}
+.need-item:active{transform:scale(.98)}
+.need-item.picked{border-color:var(--teal);background:var(--teal-l)}
+.need-item.picked .need-check{background:var(--teal);border-color:var(--teal);color:#fff}
+.need-item.picked .need-title{color:var(--teal)}
+.need-ico{font-size:1.7rem;flex-shrink:0;width:42px;text-align:center}
+.need-title{font-size:1.08rem;font-weight:700;color:var(--pink);margin-bottom:2px}
+.need-sub{font-size:.9rem;color:var(--blue);line-height:1.5}
+.need-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);margin-right:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.88rem;transition:all .2s}
+.builder-box{background:var(--paper);border-radius:var(--rL);border:2px solid var(--teal-m);padding:24px 20px;margin:0 22px;box-shadow:0 4px 20px rgba(11,123,110,.12)}
+.builder-prefix{font-family:'Cairo',sans-serif;font-size:1.12rem;color:var(--blue);margin-bottom:12px;line-height:1.7}
+.builder-prefix strong{color:var(--pink)}
+.builder-field{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);color:var(--blue);font-family:'Cairo',sans-serif;font-size:1.02rem;padding:14px 16px;transition:border-color .2s;line-height:1.65;resize:none}
+.builder-field:focus{outline:none;border-color:var(--teal)}
+.builder-field::placeholder{color:var(--ink3)}
+.builder-result{margin-top:16px;padding:18px;background:linear-gradient(135deg,var(--teal-l),var(--blue-l));border-radius:var(--r);border:1px solid var(--teal-m);font-family:'Cairo',sans-serif;font-size:1.12rem;color:var(--blue);line-height:1.75;min-height:60px}
+.builder-result .full-sentence{color:var(--pink);font-weight:700}
+.boundary-section{padding:0 22px;margin-bottom:16px}
+.b-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.b-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.b-title{font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;color:var(--pink)}
+.b-item{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;font-size:1.02rem;line-height:1.7;color:var(--blue);display:flex;align-items:flex-start;gap:10px}
+.b-item .b-ico{flex-shrink:0;margin-top:2px;font-size:1.1rem}
+.reframe{margin:0 22px;padding:22px;background:linear-gradient(135deg,var(--pink) 0%,var(--blue) 100%);border-radius:var(--rL);color:#fff;box-shadow:0 6px 28px rgba(123,16,64,.25);position:relative;overflow:hidden}
+.reframe::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 30% 30%,rgba(255,255,255,.1) 0%,transparent 60%)}
+.reframe>*{position:relative;z-index:1}
+.reframe .r-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.65);text-transform:uppercase;margin-bottom:10px}
+.reframe p{font-family:'Cairo',sans-serif;font-size:1.15rem;line-height:1.85;color:rgba(255,255,255,.95)}
+.reframe strong{color:#fff;font-weight:700}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex-chip{padding:9px 16px;border-radius:50px;border:1.5px solid var(--border);background:var(--paper);font-family:'Cairo',sans-serif;font-size:.95rem;cursor:pointer;color:var(--blue);transition:all .18s}
+.ex-chip:active{transform:scale(.97)}
+.ex-chip.used{border-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.18rem;font-weight:700;transition:transform .13s,box-shadow .18s;width:calc(100% - 44px);margin:0 22px}
+.btn:active{transform:scale(.97)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 4px 20px rgba(123,16,64,.3)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 4px 20px rgba(11,123,110,.3)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(26,37,102,.28)}
+.btn-ghost{background:var(--bg2);color:var(--blue);border:1.5px solid var(--border)}
+.btn+.btn{margin-top:10px}
+.final-wrap{padding:22px}
+.final-card{background:var(--paper);border-radius:var(--rL);border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 24px rgba(26,37,102,.1)}
+.final-top{padding:24px 22px 20px;background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);color:#fff}
+.final-top .ft-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:8px}
+.final-top h2{font-family:'Cairo',sans-serif;font-size:1.6rem;font-weight:800;line-height:1.4;color:#fff}
+.final-body{padding:22px}
+.final-sentence{font-family:'Cairo',sans-serif;font-size:1.15rem;line-height:1.85;color:var(--blue);padding:16px;background:var(--teal-l);border-radius:var(--r);border:1px solid var(--teal-m);margin-bottom:16px}
+.final-reminder{font-size:1rem;line-height:1.85;color:var(--blue);margin-bottom:0}
+.final-reminder li{margin-bottom:6px;margin-right:16px}
+.prog{display:flex;gap:5px;padding:14px 22px 0}
+.prog-dot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
+.prog-dot.done{background:var(--teal)}.prog-dot.cur{background:var(--pink)}
+</style>
+</head>
+<body>
+
+<!-- S0 -->
+<div id="s0" class="screen active">
+  <div class="hero" style="padding-top:48px;min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+    <div class="hero-label fade">الائتلاف الإسرائيلي للصدمات النفسية</div>
+    <h1 class="fade" style="font-size:3rem;margin-bottom:18px">"لا أريد<br>أن أكون<br>عبئاً"</h1>
+    <div class="orn fade2"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+    <p class="fade2" style="margin:14px 0 8px">هذا الشعور — الهادئ، الثقيل، المألوف —<br>هو من أكثر الأشياء خطورة<br>على كبار السن في الطوارئ.</p>
+    <p class="fade3" style="margin-bottom:40px;color:var(--ink3);font-size:1rem">ليس لأنه سيئ. بل لأنه يُعزل.</p>
+    <button class="btn btn-pink fade4" onclick="goTo(1)">أنا مستعد/ة للاستماع &#8592;</button>
+  </div>
+</div>
+
+<!-- S1 -->
+<div id="s1" class="screen">
+  <div class="nav"><button class="back-btn" onclick="goTo(0)">رجوع &#8594;</button><span class="step-badge">١ / ٥</span></div>
+  <div class="prog" id="p1"></div>
+  <div class="hero fade"><div class="hero-label">ما نشعر به</div><h2>نحن نعرف<br>هذا الفكر.</h2></div>
+  <div class="content fade2">
+    <div class="insight" style="border-right:4px solid var(--pink)">
+      <div class="insight-icon">💬</div>
+      <h3>"هم مشغولون. لديهم ما يكفيهم."</h3>
+      <p>حين نفكر هكذا — نقصد في الغالب أجمل ما في الأمر: لا نريد إزعاجهم. نريد لهم السعادة. هذا ليس ضعفاً — هذه محبة.</p>
+    </div>
+    <div class="insight" style="border-right:4px solid var(--blue)">
+      <div class="insight-icon">🔍</div>
+      <h3>لكن هنا تكمن مشكلة واحدة.</h3>
+      <p>حين لا نطلب — لا يعرف الأبناء والأحفاد أننا نحتاج. يعيشون في افتراض أن كل شيء بخير. وفي هذه الأثناء — نظل وحدنا مع الثقل.</p>
+    </div>
+  </div>
+  <div class="pullquote fade3"><p>طلب المساعدة ليس عبئاً — إنه دعوة للقُرب. الأبناء يريدون المساعدة. يحتاجون فقط لمعرفة <em>كيف</em>.</p></div>
+  <div style="height:24px"></div>
+  <button class="btn btn-teal fade3" onclick="goTo(2)">فهمت — نكمل &#8592;</button>
+</div>
+
+<!-- S2 -->
+<div id="s2" class="screen">
+  <div class="nav"><button class="back-btn" onclick="goTo(1)">رجوع &#8594;</button><span class="step-badge">٢ / ٥</span></div>
+  <div class="prog" id="p2"></div>
+  <div class="hero fade"><div class="hero-label">ما أحتاجه</div><h2>ما الذي يبدو<br>ثقيلاً الآن؟</h2><p style="font-size:1rem">اختر/ي واحداً أو اثنين — لا أكثر.</p></div>
+  <div class="need-grid fade2" id="need-grid"></div>
+  <div id="need-next" style="display:none;margin-top:20px">
+    <button class="btn btn-pink" onclick="goTo(3)">هذا ما أحتاجه &#8592;</button>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- S3 -->
+<div id="s3" class="screen">
+  <div class="nav"><button class="back-btn" onclick="goTo(2)">رجوع &#8594;</button><span class="step-badge">٣ / ٥</span></div>
+  <div class="prog" id="p3"></div>
+  <div class="hero fade"><div class="hero-label">صياغة الطلب</div><h2>طلب محدد<br>واحد صغير.</h2><p style="font-size:1rem">ليس "ساعدني" — بل بالضبط ماذا، متى، وكم من الوقت. التحديد يُسهّل على الطرف الآخر.</p></div>
+  <div class="builder-box fade2">
+    <div class="builder-prefix"><strong>اختر/ي ممن تطلب:</strong></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px" id="who-chips"></div>
+    <div class="builder-prefix" style="margin-top:4px"><strong>ماذا تطلب:</strong></div>
+    <textarea class="builder-field" id="what-field" rows="3" placeholder="مثلاً: مكالمة هاتفية ١٠ دقائق في المساء..." oninput="updateSentence()"></textarea>
+    <div class="builder-prefix" style="margin-top:14px"><strong>متى:</strong></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px" id="when-chips"></div>
+    <div class="builder-result" id="sentence-result"><span style="color:var(--ink3)">جملتك ستظهر هنا...</span></div>
+    <div class="label-sm" style="margin-top:16px;margin-bottom:8px">أمثلة</div>
+    <div class="examples" id="example-chips"></div>
+  </div>
+  <div id="ask-next" style="display:none;margin-top:20px">
+    <button class="btn btn-teal" onclick="goTo(4)">لدي طلب — نكمل &#8592;</button>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- S4 -->
+<div id="s4" class="screen">
+  <div class="nav"><button class="back-btn" onclick="goTo(3)">رجوع &#8594;</button><span class="step-badge">٤ / ٥</span></div>
+  <div class="prog" id="p4"></div>
+  <div class="hero fade"><div class="hero-label">حدود صحية</div><h2>ما يمكن طلبه —<br>وما لا يمكن.</h2><p style="font-size:1rem">ليس كل طلب مناسب للجميع. هنا ستجد/ين تمييزاً واضحاً.</p></div>
+  <div class="boundary-section fade2">
+    <div class="b-header"><div class="b-dot" style="background:var(--teal)"></div><div class="b-title">ما <em>يمكن</em> وينبغي طلبه</div></div>
+    <div class="b-item"><div class="b-ico">☕</div><span>مكالمة هاتفية منتظمة — "كل ثلاثاء الساعة الثامنة"</span></div>
+    <div class="b-item"><div class="b-ico">🛒</div><span>مساعدة في التسوق — مرة أسبوعياً، قائمة جاهزة مسبقاً</span></div>
+    <div class="b-item"><div class="b-ico">📱</div><span>تحديث واتساب بأن كل شيء بخير — طمأنة متبادلة</span></div>
+    <div class="b-item"><div class="b-ico">🏠</div><span>زيارة قصيرة — "ساعة واحدة، لا أكثر"</span></div>
+    <div class="b-item"><div class="b-ico">🚗</div><span>توصيلة للطبيب — بتنسيق مسبق، لا في اللحظة الأخيرة</span></div>
+    <div class="b-item"><div class="b-ico">🌸</div><span>محادثة عما هو صعب — لا وحدنا مع الثقل</span></div>
+  </div>
+  <div class="reframe fade3">
+    <div class="r-label">لنتذكر</div>
+    <p>ابن يساعد والديه في الطوارئ لا يستسلم — بل هو <strong>متواصل</strong>. هذا يعطيه معنى. إنها هبة، لا عبء.</p>
+  </div>
+  <div style="height:16px"></div>
+  <div class="boundary-section fade3" style="margin-top:16px">
+    <div class="b-header"><div class="b-dot" style="background:var(--pink)"></div><div class="b-title">ما ينبغي تحديده كحدود</div></div>
+    <div class="b-item" style="border-color:var(--pink-m)"><div class="b-ico">🚫</div><span>طلبات تتطلب تغييراً كبيراً في يومهم — "تعال تعيش عندي"</span></div>
+    <div class="b-item" style="border-color:var(--pink-m)"><div class="b-ico">🚫</div><span>التحديث كل ساعة — يخلق قلقاً لدى الطرفين</span></div>
+    <div class="b-item" style="border-color:var(--pink-m)"><div class="b-ico">🚫</div><span>إضافة "لكنك لست مضطراً" — يُلغي الطلب قبل أن تنهيه</span></div>
+    <div class="b-item" style="border-color:var(--pink-m)"><div class="b-ico">🚫</div><span>توقع أن يعرفوا دون قول — التخاطر ليس تكنولوجيا</span></div>
+  </div>
+  <div style="height:20px"></div>
+  <button class="btn btn-blue fade3" onclick="goTo(5)">فهمت — لبطاقة طلبي &#8592;</button>
+</div>
+
+<!-- S5 -->
+<div id="s5" class="screen">
+  <div class="nav"><button class="back-btn" onclick="goTo(4)">رجوع &#8594;</button><span class="step-badge">٥ / ٥</span></div>
+  <div class="prog" id="p5"></div>
+  <div class="hero fade"><div class="hero-label">طلبك</div><h2>هذه الجملة<br>تساوي كل شيء.</h2></div>
+  <div class="final-wrap fade2">
+    <div class="final-card">
+      <div class="final-top"><div class="ft-label">الطلب الذي بنيته</div><h2 id="final-sentence-display">طلبك...</h2></div>
+      <div class="final-body">
+        <div class="final-sentence" id="final-sentence-body"></div>
+        <div class="label-sm" style="margin-bottom:10px">ثلاث حقائق للحمل</div>
+        <ul class="final-reminder">
+          <li>الطلب المحدد يمكن الاستجابة له — الطلب المبهم لا.</li>
+          <li>يريدون المساعدة — لا يعرفون فقط كيف.</li>
+          <li>الطلب ثقة — لا ضعف.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="height:20px"></div>
+  <button class="btn btn-pink fade3" onclick="copyOrShare()">📩 أرسل/ي الطلب لأحد الأبناء</button>
+  <button class="btn btn-ghost fade3" onclick="goTo(0)" style="margin-top:10px">↺ من البداية</button>
+  <div style="text-align:center;margin:20px 22px 0;font-size:.88rem;color:var(--ink3)">
+    لأي احتياج — مركز الصمود الوطني<br>
+    <span style="font-size:1.2rem;font-weight:700;color:var(--teal);direction:ltr;display:inline-block">*5486</span>
+  </div>
+</div>
+
+<script>
+var TOTAL=5;
+var NEEDS=[
+  {id:'alone',    ico:'&#129310;',title:'الوحدة',          sub:'ساعات طويلة وحيداً/ة، خاصة في الأوقات الثقيلة'},
+  {id:'info',     ico:'&#128241;',title:'لا أعرف ما يجري', sub:'أخبار، تحديثات — صعب التوجه وحيداً'},
+  {id:'practical',ico:'&#128717;',title:'مساعدة عملية',    sub:'تسوق، أدوية، توصيلة'},
+  {id:'talk',     ico:'&#128172;',title:'من يستمع',         sub:'لا حلول — فقط وجود وأذن'},
+  {id:'worry',    ico:'&#128148;',title:'القلق على الأبناء/الأحفاد', sub:'لا أعرف إن كانوا بخير، قلق'},
+  {id:'sleep',    ico:'&#128564;',title:'نوم مضطرب',        sub:'إنذارات، قلق، تعب'},
+  {id:'meaning',  ico:'&#127807;',title:'غياب المعنى',      sub:'الشعور بأنه لا دور لي في هذا الوقت'},
+];
+var WHO_OPTS=['ابن/ابنة','حفيد/ة','جار/ة','صديق/ة','شريك/ة الحياة'];
+var WHEN_OPTS=['الليلة','غداً صباحاً','مرة أسبوعياً','الجمعة','أول ما يمكن'];
+var EXAMPLES=[
+  '"كل جمعة مساءً أتمنى مكالمة هاتفية قصيرة ١٠ دقائق"',
+  '"هل تستطيع/ين شراء خبز لي في الأيام الثلاثة القادمة؟"',
+  '"أحتاج للحديث — لا لحل. فقط استمع/ي"',
+  '"هل ترسل/ين لي \'كل شيء بخير\' كل ليلة قبل النوم؟"',
+  '"أتمنى أن تزورني ساعة يوم الأربعاء"',
+];
+var pickedNeeds={}, pickedWho='', pickedWhen='', whatText='';
+
+function renderProg(id,cur){
+  var el=document.getElementById('p'+id);if(!el)return;
+  el.innerHTML=Array.from({length:TOTAL},function(_,i){
+    return '<div class="prog-dot'+(i<cur?' done':i===cur?' cur':'')+'" ></div>';
+  }).join('');
+}
+function goTo(n){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('s'+n);el.classList.add('active');el.scrollTop=0;
+  if(n>=1) renderProg(n,n);
+  if(n===2) initNeeds();
+  if(n===3) initBuilder();
+  if(n===5) buildFinal();
+}
+function initNeeds(){
+  var c=document.getElementById('need-grid');
+  c.innerHTML=NEEDS.map(function(nd){
+    var on=!!pickedNeeds[nd.id];
+    return '<div class="need-item'+(on?' picked':'')+'" onclick="toggleNeed(\''+nd.id+'\')">'
+      +'<div class="need-ico">'+nd.ico+'</div>'
+      +'<div style="flex:1"><div class="need-title">'+nd.title+'</div>'
+      +'<div class="need-sub">'+nd.sub+'</div></div>'
+      +'<div class="need-check">'+(on?'&#10003;':'')+'</div></div>';
+  }).join('');
+  document.getElementById('need-next').style.display=Object.keys(pickedNeeds).length>0?'block':'none';
+}
+function toggleNeed(id){
+  if(pickedNeeds[id]){delete pickedNeeds[id];}
+  else{if(Object.keys(pickedNeeds).length>=2)return;pickedNeeds[id]=true;}
+  initNeeds();
+}
+function initBuilder(){
+  var wc=document.getElementById('who-chips');
+  wc.innerHTML=WHO_OPTS.map(function(w){
+    var on=pickedWho===w;
+    return '<div class="ex-chip'+(on?' used':'')+'" onclick="pickWho(\''+escQ(w)+'\')">'+w+'</div>';
+  }).join('');
+  var wn=document.getElementById('when-chips');
+  wn.innerHTML=WHEN_OPTS.map(function(w){
+    var on=pickedWhen===w;
+    return '<div class="ex-chip'+(on?' used':'')+'" onclick="pickWhen(\''+escQ(w)+'\')">'+w+'</div>';
+  }).join('');
+  var ec=document.getElementById('example-chips');
+  ec.innerHTML=EXAMPLES.map(function(e){
+    return '<div class="ex-chip" onclick="useExample(this,\''+e.replace(/'/g,"\\'")+'\')">' +e+'</div>';
+  }).join('');
+  var wf=document.getElementById('what-field');if(wf)wf.value=whatText;
+  updateSentence();
+}
+function escQ(s){return s.replace(/'/g,"\\'");}
+function pickWho(val){
+  pickedWho=val;
+  document.getElementById('who-chips').querySelectorAll('.ex-chip').forEach(function(c){c.classList.toggle('used',c.textContent===val);});
+  updateSentence();
+}
+function pickWhen(val){
+  pickedWhen=val;
+  document.getElementById('when-chips').querySelectorAll('.ex-chip').forEach(function(c){c.classList.toggle('used',c.textContent===val);});
+  updateSentence();
+}
+function useExample(el,text){
+  var wf=document.getElementById('what-field');if(wf){wf.value=text;whatText=text;}
+  document.querySelectorAll('#example-chips .ex-chip').forEach(function(c){c.classList.remove('used');});
+  el.classList.add('used');updateSentence();
+}
+function updateSentence(){
+  var wf=document.getElementById('what-field');if(wf)whatText=wf.value.trim();
+  var res=document.getElementById('sentence-result');var next=document.getElementById('ask-next');if(!res)return;
+  var hasContent=pickedWho&&whatText;
+  if(hasContent){
+    var sentence=pickedWho+(pickedWhen?' — '+pickedWhen+' — ':' — ')+whatText;
+    res.innerHTML='<span class="full-sentence">'+sentence+'</span>';
+    if(next)next.style.display='block';
+  }else{
+    res.innerHTML='<span style="color:var(--ink3)">جملتك ستظهر هنا...</span>';
+    if(next)next.style.display='none';
+  }
+}
+function buildFinal(){
+  var who=pickedWho||'';var what=whatText||'';var when=pickedWhen?pickedWhen+' — ':'';
+  var sentence=who?(who+' — '+when+what):what;
+  var display=document.getElementById('final-sentence-display');var body=document.getElementById('final-sentence-body');
+  if(display)display.textContent=sentence||'طلبك';
+  if(body)body.textContent=sentence||'(لم يُصَغ طلب بعد — عُد/ي للخطوة ٣)';
+}
+function copyOrShare(){
+  var who=pickedWho||'';var what=whatText||'';var when=pickedWhen?pickedWhen+' — ':'';
+  var sentence=who?(who+' — '+when+what):what;
+  var full=sentence+'\n\n(أُرسل بمحبة — لا عبئاً ❤️)';
+  if(navigator.share){navigator.share({text:full}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){alert('تم النسخ — الصق/ي في واتساب');});}
+}
+</script>
+</body>
+</html>
